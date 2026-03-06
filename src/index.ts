@@ -17,7 +17,7 @@ import { createPromptHandlers } from './prompt-handler.js';
 import { createResourceHandlers } from './resource-handler.js';
 
 async function main() {
-  const asanaToken = process.env.ASANA_ACCESS_TOKEN;
+  const asanaToken = process.env.ASANA_ACCESS_TOKEN || (process.env.TEST_MODE === 'true' ? 'test_token_12345' : null);
 
   if (!asanaToken) {
     console.error("Please set ASANA_ACCESS_TOKEN environment variable");
